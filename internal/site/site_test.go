@@ -70,6 +70,8 @@ func TestRealIndex(t *testing.T) {
 			t.Errorf("%s matches %d times in web/src/index.html, want 1", name, n)
 		}
 	}
+	// The company is named as publisher for search engines.
+	contains(t, "index.html", index, `"publisher"`, `"url": "`+CompanyURL+`"`, `<meta name="author"`)
 }
 
 func contains(t *testing.T, label, body string, want ...string) {
@@ -97,6 +99,7 @@ func TestHomePage(t *testing.T) {
 			`content="https://www.example.org/cheersquad/og-image.png"`,
 			`"url": "https://www.example.org/cheersquad/"`,
 			`<li><a href="races/austin">Austin</a></li><li><a href="races/boston-back">Boston &amp; Back</a></li>`,
+			madeBy,
 		)
 		if strings.Contains(body, URLToken) {
 			t.Errorf("%s: %s left in the page", path, URLToken)
@@ -119,6 +122,7 @@ func TestRacePage(t *testing.T) {
 		`content="Plan where to stand to cheer your runner at the Boston &amp; Back:`,
 		`<h1>Where to watch the Boston &amp; Back</h1>`,
 		`<li><a href="races/austin">Austin</a></li></ul>`,
+		madeBy,
 	)
 	if strings.Contains(body, `href="races/boston-back"`) {
 		t.Error("race page links to itself")

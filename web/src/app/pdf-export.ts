@@ -58,6 +58,7 @@ const START = '#e8710a';
 const STOP = '#00bfff';
 const FG = '#1d1d1f';
 const BORDER = '#d9d9de';
+const COMPANY_URL = 'https://specialbrewsoftware.com/';
 // The steps row under each stop: 8 pt text with subway line badges.
 const STEP_SIZE = 8;
 const STEP_LINE = 12;
@@ -422,6 +423,15 @@ export class PlanPdf {
       doc.addPage();
       doc.text(note, MARGIN, MARGIN + 8);
     } else doc.text(note, MARGIN, end + 16);
+
+    // Copyright line in the bottom margin of every page, linking the company.
+    const credit = `© ${new Date().getFullYear()} Special Brew Software. All rights reserved.`;
+    const footY = doc.internal.pageSize.getHeight() - MARGIN / 2;
+    for (let page = 1; page <= doc.getNumberOfPages(); page++) {
+      doc.setPage(page);
+      doc.setFont('helvetica', 'normal').setFontSize(7).setTextColor(MUTED);
+      doc.textWithLink(credit, MARGIN, footY, { url: COMPANY_URL });
+    }
 
     doc.save(filename);
   }
