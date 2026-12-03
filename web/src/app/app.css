@@ -249,11 +249,15 @@ button.export {
   header,
   form.panel,
   .units,
-  .exports {
+  .exports,
+  .about > :not(.copyright) {
     display: none;
   }
   main {
     display: block;
+  }
+  .about {
+    margin-top: 1rem;
   }
   .print-only {
     display: block;
@@ -292,4 +296,10 @@ td .pinned {
   margin-top: 2rem;
   color: var(--muted);
   font-size: 0.9rem;
+}
+.about .copyright {
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
 }

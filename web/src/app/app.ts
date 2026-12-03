@@ -131,6 +131,8 @@ export class App implements OnInit {
     { value: 'crossing', label: 'Crossing point' },
   ];
 
+  /** For the footer's copyright line. */
+  readonly year = new Date().getFullYear();
   readonly races = signal<Race[]>([]);
   readonly raceId = signal('');
   readonly gpxFile = signal<File | null>(null);

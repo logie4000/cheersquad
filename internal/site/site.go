@@ -67,7 +67,7 @@ func Home(list []races.Race) Page {
 			`enter your runner's goal finish time and pacing, and say when you can set off and how you'll get around: ` +
 			`walking, bike, transit or car. It works out where your runner will be and when, then plans a route of ` +
 			`cheering spots you can actually reach in time, with travel directions between them, a map, and a printable plan.</p>` +
-			`<h2>Preloaded races</h2>` + raceLinks(list, "") + noscript + `</div>`,
+			`<h2>Preloaded races</h2>` + raceLinks(list, "") + madeBy + noscript + `</div>`,
 	}
 }
 
@@ -86,11 +86,17 @@ func RacePage(r races.Race, list []races.Race) Page {
 			`when your runner reaches each part of the course and which cheering spots you can get to in time. ` +
 			`You get the spots on a map, travel directions between them, and a plan to print or save as a PDF.</p>` +
 			`<h2>Other races</h2>` + raceLinks(list, r.ID) +
-			`<p><a href="./">Plan for any course from a GPX file</a></p>` + noscript + `</div>`,
+			`<p><a href="./">Plan for any course from a GPX file</a></p>` + madeBy + noscript + `</div>`,
 	}
 }
 
 const noscript = `<noscript><p>Cheer Squad needs JavaScript to plan your day.</p></noscript>`
+
+// madeBy credits the company, on every page's intro.
+const madeBy = `<p>Cheer Squad is made by <a href="` + CompanyURL + `">Special Brew Software</a>.</p>`
+
+// CompanyURL is the homepage of Special Brew Software, which makes Cheer Squad.
+const CompanyURL = "https://specialbrewsoftware.com/"
 
 // raceLinks lists the races as links to their pages, leaving out skip.
 // The hrefs are relative to the page's <base>, i.e. the app.
