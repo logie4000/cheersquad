@@ -10,10 +10,10 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/common": "^22.3.3",
-    "@angular/compiler": "^22.3.3",
-    "@angular/core": "^22.3.3",
-    "@angular/forms": "^22.3.3",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
     "@angular/platform-browser": "^22.3.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
@@ -22,12 +22,12 @@
     "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@angular/build": "^22.3.1",
-    "@angular/cli": "^22.3.1",
-    "@angular/compiler-cli": "^22.3.3",
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
     "@types/leaflet": "^1.9.23",
-    "jsdom": "^31.2.0",
-    "prettier": "^3.10.2",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   }
